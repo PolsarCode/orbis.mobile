@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, StyleSheet, View } from 'react-native';
 import * as Atom from '@atom';
 import * as Template from '@template';
 
@@ -38,6 +38,23 @@ function entryKey(entry: FeedEntry) {
 function parseType(value: string | string[] | undefined): MediaType | null {
   const type = Array.isArray(value) ? value[0] : value;
   return mediaTypes.find((mediaType) => mediaType === type) ?? null;
+}
+
+function IgdbCredit({ url }: { url: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <>
+      <Atom.ThemedText
+        type="linkPrimary"
+        accessibilityRole="link"
+        onPress={() => void Linking.openURL(url).catch(() => setFailed(true))}
+      >
+        Game metadata by IGDB
+      </Atom.ThemedText>
+      {failed ? <Atom.ErrorMessage>Could not open IGDB.</Atom.ErrorMessage> : null}
+    </>
+  );
 }
 
 export function MediaDiscussions() {
@@ -254,6 +271,9 @@ export function MediaDiscussions() {
                 <Atom.ThemedText type="small" themeColor="textSecondary">
                   {currentTitle.genres.join(' · ')}
                 </Atom.ThemedText>
+              ) : null}
+              {currentTitle.source?.provider === 'igdb' ? (
+                <IgdbCredit url={currentTitle.source.url} />
               ) : null}
             </View>
           </View>

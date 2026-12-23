@@ -435,6 +435,7 @@ export type MediaProfile = {
   bannerImage: string | null;
   releaseStatus: string | null;
   genres: string[];
+  source: { provider: string; url: string } | null;
 };
 
 export type Activity = {

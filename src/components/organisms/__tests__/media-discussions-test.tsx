@@ -1,4 +1,5 @@
-import { renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Linking } from 'react-native';
 import * as api from '@/lib/api';
 import { useAuthStore } from '@/stores/auth-store';
 
@@ -35,6 +36,7 @@ describe('media discussions', () => {
       bannerImage: null,
       releaseStatus: 'finished',
       genres: ['Adventure'],
+      source: null,
     });
     getMediaPosts.mockResolvedValue({ items: [], nextCursor: null });
     useAuthStore.setState({
@@ -68,6 +70,20 @@ describe('media discussions', () => {
     expect(await screen.findByText('No discussions yet. Start the conversation.')).toBeTruthy();
     expect(getMediaProfile).toHaveBeenCalledWith('token', 'anime', '123');
     expect(getMediaPosts).toHaveBeenCalledWith('token', 'anime', '123');
+  });
+
+  it('credits IGDB and opens the game there', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    getMediaProfile.mockResolvedValue({
+      ...(await getMediaProfile()),
+      type: 'game',
+      source: { provider: 'igdb', url: 'https://www.igdb.com/games/example' },
+    });
+
+    await openTitle();
+    await fireEvent.press(await screen.findByText('Game metadata by IGDB'));
+
+    expect(openURL).toHaveBeenCalledWith('https://www.igdb.com/games/example');
   });
 
   it('shows the adult-content restriction instead of a title page', async () => {
