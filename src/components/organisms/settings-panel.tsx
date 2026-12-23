@@ -219,7 +219,7 @@ export function SettingsPanel() {
           <Atom.ThemedText type="smallBold">Content</Atom.ThemedText>
           <PreferenceRow
             label="Show NSFW content"
-            description="Show 18+ anime, manga, and games in search, title pages, feeds, and libraries."
+            description="Show 18+ games in search, title pages, feeds, and libraries."
             value={profile?.showNsfw ?? false}
             disabled={!profile || preferencesPending}
             onValueChange={(value) => void changePreference({ showNsfw: value }, 'content')}

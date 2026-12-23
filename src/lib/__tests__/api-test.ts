@@ -519,16 +519,16 @@ describe('api requests', () => {
 
   it('loads a media profile and paginated title discussions', async () => {
     fetchMock
-      .mockReturnValueOnce(respond(200, { type: 'anime', sourceId: 'show/1', title: 'Example' }))
+      .mockReturnValueOnce(respond(200, { type: 'game', sourceId: 'show/1', title: 'Example' }))
       .mockReturnValueOnce(respond(200, { items: [], nextCursor: null }));
 
-    await getMediaProfile(null, 'anime', 'show/1');
-    await getMediaPosts('token', 'anime', 'show/1', 'next page');
+    await getMediaProfile(null, 'game', 'show/1');
+    await getMediaPosts('token', 'game', 'show/1', 'next page');
 
-    expect(String(fetchMock.mock.calls[0][0])).toContain('/library/media/anime/show%2F1');
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/library/media/game/show%2F1');
     expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
     expect(String(fetchMock.mock.calls[1][0])).toContain(
-      '/library/media/anime/show%2F1/posts?cursor=next+page',
+      '/library/media/game/show%2F1/posts?cursor=next+page',
     );
     expect(fetchMock.mock.calls[1][1].headers.Authorization).toBeDefined();
   });
@@ -536,9 +536,9 @@ describe('api requests', () => {
   it('creates title discussion posts through the media posts endpoint', async () => {
     fetchMock.mockReturnValue(respond(201, { id: 8, type: 'post' }));
 
-    await createMediaPost('token', 'manga', 'series-1', '<p>Thoughts</p>', 'https://example.com');
+    await createMediaPost('token', 'game', 'series-1', '<p>Thoughts</p>', 'https://example.com');
 
-    expect(String(fetchMock.mock.calls[0][0])).toContain('/library/media/manga/series-1/posts');
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/library/media/game/series-1/posts');
     expect(fetchMock.mock.calls[0][1].method).toBe('POST');
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       content: '<p>Thoughts</p>',

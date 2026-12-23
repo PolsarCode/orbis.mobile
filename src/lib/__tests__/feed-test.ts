@@ -31,9 +31,8 @@ const activity = (id: number, createdAt: string): Activity => ({
   createdAt,
   author: { id: 1, username: 'sakura', name: null, avatarUrl: null },
   status: 'current',
-  progress: null,
   media: {
-    type: 'anime',
+    type: 'game',
     sourceId: String(id),
     title: 'Naruto',
     coverImage: null,

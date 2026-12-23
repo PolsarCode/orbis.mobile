@@ -312,7 +312,7 @@ export type ChatHistory = {
 export type PresenceStatus = 'online' | 'idle' | 'busy' | 'streaming' | 'offline';
 export type UserStatus = Exclude<PresenceStatus, 'offline' | 'streaming'>;
 export type LibraryStatus = 'current' | 'completed' | 'on_hold' | 'dropped' | 'planned';
-export type MediaType = 'anime' | 'manga' | 'game';
+export type MediaType = 'game';
 
 export type FriendUser = {
   userId: number;
@@ -399,8 +399,6 @@ export type PublicProfile = {
     title: string;
     coverImage: string | null;
     status: LibraryStatus;
-    progress: number;
-    total: number | null;
     steam: {
       appId: string;
       minutes: number;
@@ -448,7 +446,6 @@ export type Activity = {
   createdAt: string;
   author: Author;
   status: 'current' | 'completed' | 'on_hold' | 'dropped' | 'planned';
-  progress: { from: number; to: number } | null;
   steam?: {
     appId: string;
     minutes: number;
@@ -456,7 +453,7 @@ export type Activity = {
     achievements: { achieved: number; total: number } | null;
   } | null;
   media: {
-    type: 'anime' | 'manga' | 'game';
+    type: MediaType;
     sourceId: string;
     title: string;
     coverImage: string | null;

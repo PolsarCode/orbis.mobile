@@ -47,24 +47,13 @@ function openProfile(username: string) {
   router.push(`/users/${encodeURIComponent(username)}` as Href);
 }
 
-function activityText(activity: Extract<FeedEntry, { type: 'activity' }>): [string, string] {
-  const { media, progress, status } = activity;
-  if (progress) {
-    const verb = media.type === 'manga' ? 'read' : 'watched';
-    const unit = media.type === 'manga' ? 'chapter' : 'episode';
-    const range = progress.from === progress.to
-      ? `${unit} ${progress.to}`
-      : `${unit}s ${progress.from}–${progress.to}`;
-    return [`${verb} ${range} of`, ''];
-  }
-
-  const verb = { anime: 'watching', manga: 'reading', game: 'playing' }[media.type];
+function activityText({ status }: Extract<FeedEntry, { type: 'activity' }>): [string, string] {
   const text: Record<typeof status, [string, string]> = {
-    current: [`started ${verb}`, ''],
+    current: ['started playing', ''],
     completed: ['completed', ''],
     on_hold: ['put', 'on hold'],
     dropped: ['dropped', ''],
-    planned: [`plans to ${verb.replace(/ing$/, '')}`, ''],
+    planned: ['plans to play', ''],
   };
   return text[status];
 }

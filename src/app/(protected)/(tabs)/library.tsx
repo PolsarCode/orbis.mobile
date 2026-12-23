@@ -6,7 +6,7 @@ export default function LibraryTab() {
     <Template.ScreenTemplate>
       <Organism.ComingSoon
         title="Library"
-        description="Tracking what you’re watching, reading, and playing isn’t in the app yet. You can use it on the Orbis website in the meantime."
+        description="Tracking what you’re playing isn’t in the app yet. You can use it on the Orbis website in the meantime."
         webPath="/library"
       />
     </Template.ScreenTemplate>

@@ -59,9 +59,8 @@ function activity(overrides: Partial<Activity> = {}): Activity {
     createdAt: new Date().toISOString(),
     author: naruto,
     status: 'current',
-    progress: null,
     steam: null,
-    media: { type: 'anime', sourceId: '20', title: 'Naruto', coverImage: null, year: 2002 },
+    media: { type: 'game', sourceId: '20', title: 'Naruto', coverImage: null, year: 2002 },
     ...overrides,
   };
 }
@@ -123,13 +122,11 @@ describe('feed card', () => {
   });
 
   it.each([
-    [activity({ progress: { from: 3, to: 5 } }), /^watched episodes 3–5 of Naruto$/],
-    [activity({ progress: { from: 7, to: 7 }, media: { type: 'manga', sourceId: '1', title: 'Berserk', coverImage: null, year: null } }), /^read chapter 7 of Berserk$/],
     [activity({ status: 'current', media: { type: 'game', sourceId: '1', title: 'Hades', coverImage: null, year: null } }), /^started playing Hades$/],
     [activity({ status: 'completed' }), /^completed Naruto$/],
     [activity({ status: 'on_hold' }), /^put Naruto on hold$/],
     [activity({ status: 'dropped' }), /^dropped Naruto$/],
-    [activity({ status: 'planned', media: { type: 'manga', sourceId: '1', title: 'Berserk', coverImage: null, year: null } }), /^plans to read Berserk$/],
+    [activity({ status: 'planned' }), /^plans to play Naruto$/],
   ])('describes library updates like web', async (item, text) => {
     await renderCard(item);
 
@@ -152,7 +149,7 @@ describe('feed card', () => {
   ])('clamps library text only in compact mode (compact: %s)', async (compact, lines) => {
     await renderCard(activity(), { compact });
 
-    expect(screen.getByText(/^started watching/).props.numberOfLines).toBe(lines);
+    expect(screen.getByText(/^started playing/).props.numberOfLines).toBe(lines);
   });
 
   it.each([

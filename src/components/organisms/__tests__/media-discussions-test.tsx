@@ -17,7 +17,7 @@ const getMediaPosts = api.getMediaPosts as jest.Mock;
 async function openTitle() {
   await renderRouter(
     { 'library/[type]/[sourceId]': () => <MediaDiscussions /> },
-    { initialUrl: '/library/anime/123' },
+    { initialUrl: '/library/game/123' },
   );
 }
 
@@ -25,7 +25,7 @@ describe('media discussions', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     getMediaProfile.mockResolvedValue({
-      type: 'anime',
+      type: 'game',
       sourceId: '123',
       title: 'Example title',
       coverImage: null,
@@ -68,8 +68,8 @@ describe('media discussions', () => {
 
     expect(await screen.findByText('Example title')).toBeTruthy();
     expect(await screen.findByText('No discussions yet. Start the conversation.')).toBeTruthy();
-    expect(getMediaProfile).toHaveBeenCalledWith('token', 'anime', '123');
-    expect(getMediaPosts).toHaveBeenCalledWith('token', 'anime', '123');
+    expect(getMediaProfile).toHaveBeenCalledWith('token', 'game', '123');
+    expect(getMediaPosts).toHaveBeenCalledWith('token', 'game', '123');
   });
 
   it('credits IGDB and opens the game there', async () => {

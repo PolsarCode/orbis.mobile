@@ -64,11 +64,11 @@ type ProfileState = {
 
 const libraryStatuses: LibraryStatus[] = ['current', 'completed', 'on_hold', 'dropped', 'planned'];
 const libraryStatusLabels: Record<LibraryStatus, string> = {
-  current: 'In progress',
+  current: 'Playing',
   completed: 'Completed',
   on_hold: 'On hold',
   dropped: 'Dropped',
-  planned: 'Planned',
+  planned: 'Plan to play',
 };
 
 function isProfileTab(value: string | undefined): value is ProfileTab {
@@ -719,13 +719,8 @@ export function MemberProfile({ username: initialUsername }: { username?: string
                       <View style={styles.itemBody}>
                         <Atom.ThemedText type="smallBold">{entry.title}</Atom.ThemedText>
                         <Atom.ThemedText type="small" themeColor="textSecondary">
-                          {entry.mediaType} · {entry.status.replace('_', ' ')}
+                          {libraryStatusLabels[entry.status]}
                         </Atom.ThemedText>
-                        {entry.total ? (
-                          <Atom.ThemedText type="small" themeColor="textSecondary">
-                            Progress {entry.progress} / {entry.total}
-                          </Atom.ThemedText>
-                        ) : null}
                       </View>
                     </Pressable>
                   ))}

@@ -29,15 +29,13 @@ type MediaPage = {
   error: string | null;
 };
 
-const mediaTypes: MediaType[] = ['anime', 'manga', 'game'];
-
 function entryKey(entry: FeedEntry) {
   return `${entry.type}-${entry.id}`;
 }
 
 function parseType(value: string | string[] | undefined): MediaType | null {
   const type = Array.isArray(value) ? value[0] : value;
-  return mediaTypes.find((mediaType) => mediaType === type) ?? null;
+  return type === 'game' ? type : null;
 }
 
 function IgdbCredit({ url }: { url: string }) {
